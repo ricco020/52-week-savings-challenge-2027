@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Will I Reach My Savings Goal? Finish date calculator from your deposits</title>
+<meta name="description" content="Paste your savings deposits (date and amount, withdrawals as negatives) and your goal: see your average monthly pace and the projected date you will reach it. Free, runs in your browser, nothing is sent.">
+<link rel="canonical" href="https://ricco020.github.io/52-week-savings-challenge-2027/when-will-i-reach-my-savings-goal/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#123a2e;--mint:#d7efe0;--paper:#f6f3ea;--gold:#e0a526;--rust:#c4512b;--ink:#10201b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 Fraunces,Georgia,serif;background:var(--paper);
+background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(18,58,46,.07) 27px 28px)}
+header{background:var(--pine);color:var(--paper);padding:46px 20px 34px;position:relative;overflow:hidden}
+header:after{content:"ETA";position:absolute;right:-10px;bottom:-40px;font:900 170px/1 Fraunces,serif;color:rgba(224,165,38,.16)}
+.wrap{max-width:940px;margin:0 auto;position:relative;z-index:1}
+h1{font:900 clamp(30px,6vw,52px)/1.04 Fraunces,serif;margin:6px 0 12px}
+h1 em{color:var(--gold);font-style:normal}
+.kick{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--gold)}
+main .wrap{padding:22px 16px 60px}
+.card{background:#fffdf7;border:2px solid var(--pine);box-shadow:7px 7px 0 var(--pine);padding:18px;margin:22px 0}
+label{display:block;font:600 14px "IBM Plex Mono",monospace;margin:10px 0 4px}
+input,textarea{font:600 16px "IBM Plex Mono",monospace;padding:7px;border:2px solid var(--pine);max-width:100%}
+input{width:220px}
+textarea{width:100%;min-height:190px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.out{background:var(--mint);border:2px solid var(--pine);padding:12px}
+.out b{display:block;font:900 26px/1.1 Fraunces,serif;color:var(--pine)}
+.out span{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.out.big{background:var(--gold)}
+#msg{font-weight:700;color:var(--rust);margin-top:12px}
+.app{border:2px dashed var(--rust);padding:14px;background:#fff3e8;margin-top:26px}
+a{color:var(--rust);font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kick">FREE CALCULATOR · NO SIGN-UP · NOTHING LEAVES YOUR BROWSER</p>
+<h1>When will I <em>reach</em> my savings goal?</h1>
+<p>Paste the deposits you have already made, one per line with a date and an amount. The calculator works out your real monthly pace and projects the day your goal is complete if you keep it up.</p>
+</div></header>
+<main><div class="wrap">
+<section class="card">
+<label for="t">Savings goal</label><input id="t" type="number" min="0" step="any" value="3000">
+<label for="dep">Your deposits (YYYY-MM-DD amount, withdrawals with a minus sign)</label>
+<textarea id="dep" spellcheck="false">2026-09-01 200
+2026-09-15 200
+2026-10-01 200
+2026-10-15 150
+2026-11-01 200
+2026-11-15 -50
+2026-12-01 200</textarea>
+<div class="grid">
+<div class="out"><span>SAVED SO FAR</span><b id="o_saved">-</b></div>
+<div class="out"><span>LEFT TO SAVE</span><b id="o_left">-</b></div>
+<div class="out"><span>YOUR PACE PER MONTH</span><b id="o_rate">-</b></div>
+<div class="out"><span>MONTHS TO GO</span><b id="o_months">-</b></div>
+<div class="out big"><span>PROJECTED FINISH</span><b id="o_fin">-</b></div>
+</div>
+<p id="msg"></p>
+</section>
+<section class="card">
+<h2>How the finish date is calculated</h2>
+<p>Only positive deposits set the time span: the pace is measured from your first deposit to your last one. Everything you put in, minus what you took out, is divided by that span expressed in months (an average month of 30.4375 days, 365.25 / 12). What is left to save, divided by that monthly pace, gives the number of months to go, counted from today.</p>
+<p>No date is shown when there is not enough signal: fewer than two deposits, all deposits on the same day, more taken out than put in, or a finish more than 100 years away. Lines without a date in YYYY-MM-DD form are ignored and counted below the results.</p>
+<p><strong>Example.</strong> Goal $3,000. Six deposits of $150 to $200 between September 1 and December 1, 2026, and one $50 withdrawal: $1,100 saved over 91 days, a pace of $367.93 per month. $1,900 to go is 5.16 months, so on December 11, 2026 the projected finish is May 17, 2027.</p>
+<p>Have a deadline instead? The <a href="../savings-goal-by-date/">savings goal by date calculator</a> tells you how much to put aside per week to hit it. Prefer a game? Try the <a href="../">52 week savings challenge 2027</a>.</p>
+</section>
+<div class="app">
+<strong>Want this date to update each time you add money?</strong> <a href="https://play.google.com/store/apps/details?id=com.play3rs.savingsgoal&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dfinish-date">Savings Goal for Android</a> keeps your deposits in savings jars and computes this same projected finish date from them. The projection, unlimited goals, full history and CSV export are part of Savings Goal Pro (free trial, then a subscription). The free version lets you track a goal with ads. It works offline.
+</div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const DAY=864e5,M=30.4375;
+const fmt=v=>v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function parse(txt){
+ const rows=[];let skipped=0;
+ for(const line of txt.split(/\r?\n/)){
+  if(!line.trim())continue;
+  const m=line.match(/(\d{4})-(\d{2})-(\d{2})(.*)$/);
+  const a=m&&m[4].match(/-?\d+(?:\.\d+)?/);
+  if(!m||!a){skipped++;continue}
+  const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if(d.getUTCMonth()!==+m[2]-1){skipped++;continue}
+  rows.push({t:d.getTime(),a:parseFloat(a[0])});
+ }
+ return {rows,skipped};
+}
+function project(target,rows,now){
+ const net=rows.reduce((s,r)=>s+r.a,0),saved=Math.max(0,net),left=Math.max(0,target-saved);
+ const res={saved,left,rate:null,months:null,finish:null,why:""};
+ if(target>0&&saved>=target){res.why="Goal already reached.";return res}
+ const ins=rows.filter(r=>r.a>0).sort((x,y)=>x.t-y.t);
+ if(ins.length<2){res.why="Add at least two deposits to see a pace.";return res}
+ const days=(ins[ins.length-1].t-ins[0].t)/DAY;
+ if(days<1){res.why="Your deposits are all on the same day: add one on another day.";return res}
+ if(net<=0){res.why="More was taken out than put in: no pace to project.";return res}
+ res.rate=net/(days/M);
+ const months=left/res.rate;
+ if(!isFinite(months)||months>1200){res.why="At this pace the goal is more than 100 years away.";return res}
+ res.months=months;
+ const f=new Date(now.getFullYear(),now.getMonth(),now.getDate()+Math.round(months*M));
+ res.finish=f;return res;
+}
+function calc(){
+ const {rows,skipped}=parse($("dep").value);
+ const td=new Date();td.setHours(0,0,0,0);
+ const r=project(+$("t").value||0,rows,td);
+ $("o_saved").textContent=fmt(r.saved);$("o_left").textContent=fmt(r.left);
+ $("o_rate").textContent=r.rate==null?"-":fmt(r.rate);
+ $("o_months").textContent=r.months==null?"-":r.months.toFixed(2);
+ $("o_fin").textContent=r.finish?r.finish.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"-";
+ $("msg").textContent=(r.why||"")+(skipped?" "+skipped+" line(s) ignored (no YYYY-MM-DD date or no amount).":"");
+}
+["t","dep"].forEach(i=>$(i).addEventListener("input",calc));calc();
+if(typeof module!=="undefined")module.exports={parse,project};
+</script>
+</body>
+</html>
