@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Goal by Date Calculator: how much to save per day, week, paycheck or month</title>
+<meta name="description" content="Enter a target, what you already saved and a deadline: see how much to put aside per day, per week, every two weeks (biweekly paycheck) and per month. Free, runs in your browser.">
+<link rel="canonical" href="https://ricco020.github.io/52-week-savings-challenge-2027/savings-goal-by-date/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#123a2e;--mint:#d7efe0;--paper:#f6f3ea;--gold:#e0a526;--rust:#c4512b;--ink:#10201b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 Fraunces,Georgia,serif;background:var(--paper);
+background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(18,58,46,.07) 27px 28px)}
+header{background:var(--pine);color:var(--paper);padding:46px 20px 34px;position:relative;overflow:hidden}
+header:after{content:"$/wk";position:absolute;right:-10px;bottom:-40px;font:900 170px/1 Fraunces,serif;color:rgba(224,165,38,.16)}
+.wrap{max-width:940px;margin:0 auto;position:relative;z-index:1}
+h1{font:900 clamp(30px,6vw,52px)/1.04 Fraunces,serif;margin:6px 0 12px}
+h1 em{color:var(--gold);font-style:normal}
+.kick{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--gold)}
+main .wrap{padding:22px 16px 60px}
+.card{background:#fffdf7;border:2px solid var(--pine);box-shadow:7px 7px 0 var(--pine);padding:18px;margin:22px 0}
+label{display:block;font:600 14px "IBM Plex Mono",monospace;margin:10px 0 4px}
+input{font:600 18px "IBM Plex Mono",monospace;padding:7px;border:2px solid var(--pine);width:220px;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.out{background:var(--mint);border:2px solid var(--pine);padding:12px}
+.out b{display:block;font:900 28px/1.1 Fraunces,serif;color:var(--pine)}
+.out span{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.06em}
+#msg{font-weight:700;color:var(--rust);margin-top:12px}
+.app{border:2px dashed var(--rust);padding:14px;background:#fff3e8;margin-top:26px}
+a{color:var(--rust);font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kick">FREE CALCULATOR · NO SIGN-UP · RUNS IN YOUR BROWSER</p>
+<h1>How much should I save <em>per week</em> to hit my goal by a date?</h1>
+<p>Type your target, what you already have and your deadline. You get the amount to set aside per day, per week, every two weeks (one biweekly paycheck) and per month.</p>
+</div></header>
+<main><div class="wrap">
+<section class="card">
+<label for="t">Savings goal</label><input id="t" type="number" min="0" step="any" value="3000">
+<label for="s">Already saved</label><input id="s" type="number" min="0" step="any" value="500">
+<label for="d">Deadline</label><input id="d" type="date">
+<div class="grid">
+<div class="out"><span>PER DAY</span><b id="pd">0</b></div>
+<div class="out"><span>PER WEEK</span><b id="pw">0</b></div>
+<div class="out"><span>EVERY 2 WEEKS</span><b id="p2">0</b></div>
+<div class="out"><span>PER MONTH</span><b id="pm">0</b></div>
+</div>
+<p id="msg"></p>
+</section>
+<section class="card">
+<h2>How it is calculated</h2>
+<p>Left to save = goal minus what you already have. That amount is spread evenly over the days left until the deadline, and the deadline day counts as a saving day. Per week is 7 days of that pace, every two weeks is 14 days, and per month uses the average month of 30.4375 days (365.25 / 12). When fewer days are left than the period, the whole remaining amount is shown, since you only have one deposit left.</p>
+<p><strong>Example.</strong> Goal $3,000, $500 already saved, starting January 1, 2027 with a June 30, 2027 deadline: 180 days left and $2,500 to go, so $13.89 per day, $97.22 per week, $194.44 per biweekly paycheck or $422.74 per month.</p>
+<p>Prefer a game to a flat amount? Try the <a href="../">52 week savings challenge 2027</a> or the <a href="https://ricco020.github.io/100-envelope-challenge-calculator/">100 envelope challenge calculator</a>.</p>
+</section>
+<div class="app">
+<strong>Want this pace updated each time you add money?</strong> <a href="https://play.google.com/store/apps/details?id=com.play3rs.savingsgoal&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dgoal-by-date">Savings Goal for Android</a> lets you create savings jars with a target and an optional deadline, then shows what to put aside per day, per week, every two weeks or per month as you log deposits. It also has the 52 week and 100 envelope challenges and can remind you daily, weekly or monthly. It works offline.
+</div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),t=$("t"),s=$("s"),d=$("d");
+const td=new Date();td.setHours(0,0,0,0);
+const dd=new Date(td.getFullYear(),td.getMonth()+6,td.getDate());
+d.value=dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0");
+const fmt=v=>v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const rem=Math.max(0,(+t.value||0)-(+s.value||0));
+ const p=d.value.split("-").map(Number),dl=new Date(p[0],p[1]-1,p[2]);
+ const left=Math.round((dl-td)/864e5);
+ const out=["pd","pw","p2","pm"];
+ if(!d.value||isNaN(left)){out.forEach(i=>$(i).textContent="-");$("msg").textContent="Pick a deadline.";return}
+ if(rem<=0){out.forEach(i=>$(i).textContent=fmt(0));$("msg").textContent="Goal already reached.";return}
+ if(left<0){out.forEach(i=>$(i).textContent="-");$("msg").textContent="This deadline has passed. Pick a later date.";return}
+ const days=Math.max(1,left),perDay=rem/days,per=q=>days<=q?rem:perDay*q;
+ $("pd").textContent=fmt(perDay);$("pw").textContent=fmt(per(7));$("p2").textContent=fmt(per(14));$("pm").textContent=fmt(per(30.4375));
+ $("msg").textContent=left+" days left, "+fmt(rem)+" to go.";
+}
+[t,s,d].forEach(e=>e.addEventListener("input",calc));calc();
+</script>
+</body>
+</html>
