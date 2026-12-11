@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>52 Week Savings Challenge 2027 Calculator: dated chart, reverse mode, printable</title>
+<meta name="description" content="Free 52 week savings challenge 2027 chart with real dates. Pick your start date and base amount ($1 = $1,378), switch to the reverse challenge, see the deposit and running total for every week of 2027, check weeks off and print it.">
+<link rel="canonical" href="https://ricco020.github.io/52-week-savings-challenge-2027/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#123a2e;--mint:#d7efe0;--paper:#f6f3ea;--gold:#e0a526;--rust:#c4512b;--ink:#10201b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 Fraunces,Georgia,serif;background:var(--paper);
+background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(18,58,46,.07) 27px 28px)}
+header{background:var(--pine);color:var(--paper);padding:46px 20px 34px;position:relative;overflow:hidden}
+header:after{content:"2027";position:absolute;right:-10px;bottom:-40px;font:900 180px/1 Fraunces,serif;color:rgba(224,165,38,.16)}
+.wrap{max-width:940px;margin:0 auto;position:relative;z-index:1}
+h1{font:900 clamp(30px,5.6vw,54px)/1.02 Fraunces,serif;margin:0 0 12px}
+h1 em{color:var(--gold);font-style:normal}
+header p{max-width:620px;margin:0;opacity:.92}
+main{padding:28px 20px 60px}
+.card{background:#fff;border:2px solid var(--pine);padding:22px;margin-bottom:26px;box-shadow:6px 6px 0 var(--pine)}
+h2{font:900 25px/1.15 Fraunces,serif;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+label{display:block;font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+input,select{width:100%;font:600 17px "IBM Plex Mono",monospace;padding:9px 10px;border:2px solid var(--pine);background:var(--paper);color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--gold);outline-offset:1px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.res div{background:var(--mint);padding:12px;border-left:5px solid var(--pine)}
+.res b{display:block;font:600 24px "IBM Plex Mono",monospace;color:var(--pine)}
+.res small{font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font:15px "IBM Plex Mono",monospace}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #cfd8d2}
+th{background:var(--pine);color:var(--paper);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+tr.done td{background:var(--mint);text-decoration:line-through;color:#4d6b60}
+tr.now td{box-shadow:inset 4px 0 0 var(--rust)}
+td input{width:auto;transform:scale(1.3)}
+.scroll{max-height:560px;overflow:auto;border:2px solid var(--pine)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn{font:600 14px "IBM Plex Mono",monospace;padding:10px 14px;border:2px solid var(--pine);background:var(--pine);color:var(--paper);cursor:pointer}
+.btn.alt{background:transparent;color:var(--pine)}
+.btn:hover{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+.app{border:3px solid var(--rust);background:#fff3ec;padding:16px 18px;margin-bottom:26px}
+.app a{color:var(--rust);font-weight:900}
+.note{font-size:15px;color:#3f5a50}
+@media print{header:after,.bar,.app,.faq,.noprint{display:none}.scroll{max-height:none;border:0}.card{box-shadow:none;border:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>52 week savings challenge <em>2027</em>, with real dates</h1>
+<p>Week <em>n</em> you set aside <em>n</em> times your base amount. With $1 that is $1 in week 1, $52 in week 52 and $1,378 by the end of the year. Pick your start date and the chart below shows the exact date, deposit and running total of every week.</p>
+</div></header>
+<main><div class="wrap">
+
+<section class="card">
+<h2>Set up your 2027 challenge</h2>
+<div class="grid">
+<div><label for="base">Base amount</label><input id="base" inputmode="decimal" value="1"></div>
+<div><label for="mode">Version</label><select id="mode"><option value="up">Classic (small to big)</option><option value="down">Reverse (big to small)</option></select></div>
+<div><label for="start">First deposit</label><input id="start" type="date" value="2027-01-01"></div>
+<div><label for="cur">Currency</label><select id="cur"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>NZD</option><option>ZAR</option><option>INR</option><option>PHP</option><option>MXN</option></select></div>
+</div>
+<div class="res">
+<div><small>Saved after 52 weeks</small><b id="tot">-</b></div>
+<div><small>Last deposit date</small><b id="last">-</b></div>
+<div><small>Average per week</small><b id="avg">-</b></div>
+<div><small>Average per month</small><b id="pm">-</b></div>
+<div><small>Biggest week</small><b id="max">-</b></div>
+<div><small>Saved by June 30</small><b id="half">-</b></div>
+</div>
+<p class="note" id="tip"></p>
+</section>
+
+<section class="card">
+<h2>Your week by week chart</h2>
+<div class="bar"><button class="btn" onclick="window.print()">Print the chart</button><button class="btn alt" id="reset">Clear checkmarks</button><span id="prog" class="note"></span></div>
+<div class="scroll"><table><thead><tr><th>Week</th><th>Date</th><th>Deposit</th><th>Total</th><th class="noprint">Done</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Checkmarks are saved in this browser only. Nothing is sent anywhere.</p>
+</section>
+
+<section class="app">
+<strong>Want reminders and the chart on your phone?</strong> <a href="https://play.google.com/store/apps/details?id=com.play3rs.savingsgoal&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dweek52-2027">Savings Goal for Android</a> has the 52-week challenge and its reverse version built in (week n holds n times your base, current week highlighted from your start date), the 100 envelope challenge, and savings jars with a target and an optional deadline that tell you what to put aside per day, per week or per month. It works offline and can remind you daily, weekly or monthly.
+</section>
+
+<section class="card faq">
+<h2>Common questions</h2>
+<p><strong>How much do you save with the 52 week challenge?</strong> 1 + 2 + ... + 52 = 1,378 times your base: $1,378 with $1, $2,756 with $2, $6,890 with $5.</p>
+<p><strong>When should I start in 2027?</strong> January 1, 2027 is a Friday, which suits a payday deposit. If you prefer Mondays, start on January 4: your 52nd deposit then lands on December 27, 2027.</p>
+<p><strong>Classic or reverse?</strong> The reverse version starts with the biggest deposit while New Year motivation is high and gets easier toward the holidays, when spending peaks. Both reach the same total. Compare them with the "Saved by June 30" box above.</p>
+<p><strong>Can I start late?</strong> Yes. Pick any first deposit date: the chart recomputes the 52 dates from there.</p>
+</section>
+<p class="note">Made by Play3rs. Also free: the <a href="https://ricco020.github.io/100-envelope-challenge-calculator/">100 envelope challenge calculator</a>.</p>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),K="w52-2027-done";
+let done=new Set(JSON.parse(localStorage.getItem(K)||"[]"));
+const fmt=n=>{try{return n.toLocaleString(undefined,{style:"currency",currency:$("cur").value})}catch(e){return n.toFixed(2)}};
+const base=()=>{const b=parseFloat(($("base").value||"").replace(",","."));return isFinite(b)&&b>0?b:0};
+const dep=(w,b)=>($("mode").value==="down"?53-w:w)*b;
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
+const dstr=d=>d.toLocaleDateString(undefined,{timeZone:"UTC",weekday:"short",month:"short",day:"numeric",year:"numeric"});
+function calc(){const b=base(),t=b*1378;const s=$("start").value?parse($("start").value):null;
+$("tot").textContent=fmt(t);$("avg").textContent=fmt(t/52);$("pm").textContent=fmt(t/12);$("max").textContent=fmt(52*b);
+let run=0,half=0,rows="",now=-1;const today=new Date();const tu=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+for(let w=1;w<=52;w++){const a=dep(w,b);run+=a;let ds="-";
+if(s){const d=new Date(s.getTime()+(w-1)*7*864e5);ds=dstr(d);if(d.getUTCFullYear()===s.getUTCFullYear()&&d.getUTCMonth()<6)half=run;
+if(now<0&&tu<d.getTime()+7*864e5&&tu>=d.getTime())now=w;if(w===52)$("last").textContent=dstr(d);}
+rows+=`<tr class="${done.has(w)?"done":""} ${w===now?"now":""}"><td>${w}</td><td>${ds}</td><td>${fmt(a)}</td><td>${fmt(run)}</td><td class="noprint"><input type="checkbox" data-w="${w}" ${done.has(w)?"checked":""} aria-label="Week ${w} done"></td></tr>`}
+$("rows").innerHTML=rows;$("half").textContent=s?fmt(half):"-";
+const sv=[...done].reduce((a,w)=>a+dep(w,b),0);$("prog").textContent=`${done.size} of 52 weeks done, ${fmt(sv)} saved, ${fmt(t-sv)} to go`;
+$("tip").textContent=$("mode").value==="down"?"Reverse: you start with "+fmt(52*b)+" in week 1, so most of the money is saved before summer.":"Classic: the last 10 weeks alone add up to "+fmt(b*(43+52)*10/2)+", right before the holidays.";
+document.querySelectorAll("#rows input").forEach(x=>x.onchange=()=>{const w=+x.dataset.w;x.checked?done.add(w):done.delete(w);localStorage.setItem(K,JSON.stringify([...done]));calc()});}
+$("reset").onclick=()=>{if(confirm("Clear all 52 checkmarks?")){done.clear();localStorage.removeItem(K);calc()}};
+document.querySelectorAll(".grid input,.grid select").forEach(x=>x.addEventListener("input",calc));calc();
+</script>
+</body>
+</html>
